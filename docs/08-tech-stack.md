@@ -4,19 +4,24 @@
 
 - React 19 + TypeScript + Vite — the entire product UI
 - Tauri v2 — Android/iOS/desktop shells around the production web bundle
-- Tailwind-style utility CSS with the shared theme tokens
+- Vanilla CSS custom properties for the monochrome mobile design system
 
-## Data
+## Data and network
 
-- Bundled JSON datasets (CPI history, currencies) — no runtime fetching
+- Bundled JSON CPI datasets and bundled currency fallback rates
+- Optional unauthenticated public rates endpoint: `open.er-api.com`
+- No first-party backend or database
 
 ## Toolchain
 
 - Node 26 + pnpm 12 workspaces + Turborepo; exact-pinned dependencies
-- Vitest for unit tests; ESLint + tsc for static checks
+- Vitest with v8 coverage thresholds; ESLint + tsc for static checks
 - Rust toolchain for the Tauri host; Android SDK/NDK and Xcode for shells
 - `scripts/tauri-mobile-orient.mjs` — post-init portrait patch
+- `rsvg-convert`, ImageMagick and `tauri icon` for brand/icon generation
 
 ## Site
 
-- Next.js static export (`packages/landing`) → GitHub Pages
+- Next.js 16 static export (`packages/landing`) with Tailwind CSS/daisyUI,
+  shared open.* landing molecules, `motion` reveal animations and `react-icons`,
+  deployed to GitHub Pages

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+  <title id="title">Open Math — local-first mathematics tools</title>
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="56" y="56" width="1088" height="518" rx="42" fill="#000000"/>
+  <rect x="112" y="164" width="300" height="300" rx="60" fill="#ffffff"/>
+  <path d="M174 229h176v48H253l-56 61 56 61h97v48H174v-51l61-70-61-70z" fill="#000000"/>
+  <text x="482" y="262" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="86" font-weight="700" letter-spacing="-4">Open Math</text>
+  <text x="486" y="336" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="32">Local-first everyday mathematics tools</text>
+  <text x="486" y="398" fill="#ffffff" font-family="Menlo, Monaco, monospace" font-size="24">Calculator · Split Bill · Currency</text>
+  <text x="486" y="440" fill="#ffffff" font-family="Menlo, Monaco, monospace" font-size="24">Tax · Inflation</text>
+</svg>

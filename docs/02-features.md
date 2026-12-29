@@ -4,33 +4,44 @@
 
 - Basic arithmetic: add, subtract, multiply, divide
 - Chained evaluation with immediate-execution semantics
-- Decimal input, sign inversion, percent conversion
-- Keyboard support for digits, operators, Enter and Escape
-- Clear (all) and clear-entry behaviour
+- Decimal input, sign inversion, percent conversion and repeated equals
+- Keyboard support for digits, operators, Enter, Backspace and Escape
+- Non-finite arithmetic displays a clear `Error` state
 
 ## Split Bill
 
-- Equal split: total amount divided among a configurable number of people
-- Settlement mode: enter each participant's paid amount; the tool computes
-  net balances and a minimal set of transfers to settle the group
-- Per-person rounding consistent with the chosen currency
+- Equal split with bill, tip, tax and party-size inputs
+- Settlement mode tracks participant names, paid amounts and owed shares
+- Auto-fill can distribute owed amounts equally
+- Greedy settlement produces a practical minimal list of transfers
+- Copyable plain-text summary for messaging apps
+
+## Currency
+
+- Fiat currency conversion with searchable named currency selectors
+- One-tap source/destination swap
+- Live VND-base rates from `open.er-api.com` when network access is available
+- ECB-derived offline fallback snapshot when live rates are unavailable
+- Unit rate and quick comparison against major currencies
 
 ## Income tax
 
 - Country selector: Vietnam, United Kingdom, United States, Germany
-- Gross annual income input; progressive bracket computation per country
-- Effective rate and take-home summary
-- Bracket tables bundled in the app — no external lookups
+- Progressive bracket computation with country-specific deductions and employee
+  contributions where modeled
+- Vietnam supports gross/net modes, dependents and insurance options
+- Result rows and bracket tables identify important exclusions
 
 ## CPI inflation
 
 - Country selector backed by the migrated CPI history dataset
 - Convert an amount from one year to another within the same country
-- Shows cumulative inflation factor over the selected period
-- Country/currency metadata drives formatting
+- Shows adjusted amount, cumulative rate, average annual rate and an
+  informational health classification
+- Missing or reversed ranges produce explicit empty states
 
 ## Shell and navigation
 
-- Bottom-tab navigation between tools with hash routing
+- Bottom-tab navigation between five tools with hash routing
 - Portrait-first mobile layout; orientation enforced in generated projects
-- Light/dark theme following the shared design system
+- Monochrome black/white/gray visual system; semantic colors only for status

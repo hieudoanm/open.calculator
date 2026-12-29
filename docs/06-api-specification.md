@@ -1,37 +1,50 @@
 # 06 — API specification
 
-Open Math exposes no network API. The internal module contract is the
-`src/utils/` TypeScript surface — pure functions, unit-tested, independent
-of React and Tauri.
+Open Math exposes no first-party network API. The only third-party runtime
+integration is the public currency-rates endpoint. Internal module contracts are
+pure TypeScript functions under `src/utils/`.
+
+## Third-party currency endpoint
+
+```text
+GET https://open.er-api.com/v6/latest/VND
+```
+
+Expected payloads contain `result: "success"`, a `rates` object and an update
+timestamp. The client rejects HTTP errors and malformed payloads, keeps only
+numeric rates, forces `VND` to `1` when absent and falls back to bundled rates
+on failure. No user input or authentication is sent.
 
 ## `utils/calculator.ts`
 
 Calculator state machine: digit entry, operator application, evaluation,
-percent, sign inversion, clear operations. Keyboard events map onto the
-same operations as button presses.
+percent, sign inversion, clear operations and repeated equals. Keyboard events
+map onto the same operations as button presses.
 
 ## `utils/splitBill.ts`
 
-- Equal split of a total across N participants
-- Settlement: given paid amounts per participant, compute net balances and
-  a minimal greedy transfer list that settles the group
-
-## `utils/tax.ts`
-
-- Progressive bracket tax estimation per supported country
-  (Vietnam, United Kingdom, United States, Germany)
-- Returns bracket breakdown, total tax, effective rate and net income
-
-## `utils/inflation.ts`
-
-- CPI-based conversion of an amount between two years for one country
-- Uses `history.json` indices; out-of-range queries are handled explicitly
+- Equal split of bill/tip/tax totals across N participants
+- Settlement from paid/owed amounts into net balances and a greedy transfer list
+- Plain-text summary generation
 
 ## `utils/currency.ts`
 
-- Amount formatting consistent with country/currency metadata
+- `fallbackRates()` returns the bundled VND-base snapshot
+- `convert(amount, from, to, rates)` performs pure conversion
+- `fetchLiveRates()` validates the public rates payload
+- `money()` and `fmt()` centralize numeric/currency formatting
+
+## `utils/tax.ts`
+
+Country-specific estimation functions return display-ready result boxes with
+rows, optional bracket tables and caveat notes.
+
+## `utils/inflation.ts`
+
+`calculateInflation(data, startYear, endYear, amount)` compounds annual rates
+and returns `null` for missing or invalid ranges.
 
 ## Tauri boundary
 
-No custom Tauri commands: the shell renders the web bundle and nothing
-more. There is intentionally no Rust-side domain API.
+No custom Tauri commands: the shell renders the web bundle and nothing more.
+There is intentionally no Rust-side domain API.

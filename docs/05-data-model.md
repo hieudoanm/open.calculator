@@ -1,29 +1,34 @@
 # 05 — Data model
 
-Open Math keeps no user data. All state is ephemeral component state; the
-only persistent artifacts are the bundled datasets.
+Open Math keeps no user data. State is ephemeral component state; persistent
+inputs are bundled reference data rather than user records.
 
-## Bundled datasets (`src/data/inflation/`)
+## Bundled datasets
 
-- `history.json` — annual CPI index values per country and year, migrated
-  from the upstream inflation data set
-- `countries_currencies.json` — country → currency mapping
-- `currencies.json` — currency metadata (code, symbol, formatting hints)
+- `src/data/inflation/history.json` — annual CPI-rate values per country/year
+- `src/data/inflation/countries_currencies.json` — country → currency mapping
+- `src/data/inflation/currencies.json` — currency metadata
+- `src/utils/currency.ts` — fallback fiat-rate snapshot normalized to a VND base
 
 ## Domain types (conceptual)
 
-- **Calculator state** — current display value, pending operator, stored
-  operand, fresh-input flag
-- **Split group** — list of participants with paid amounts; derived net
-  balance per participant; derived transfer list `(from, to, amount)`
-- **Tax input** — country, gross annual income; derived bracket breakdown,
-  total tax, effective rate, net income
-- **Inflation query** — country, amount, from-year, to-year; derived
-  converted amount and cumulative factor
+- **Calculator state** — display value, accumulator, pending operator, overwrite
+  flag and repeated-operation state
+- **Split person** — name, paid amount and owed amount; net position is
+  `paid − owed`
+- **Settlement** — `(from, to, amount)` transfer tuple
+- **Currency rates** — `Record<code, unitsPerVnd>`; conversion is
+  `amount × rate[to] / rate[from]`
+- **Tax input** — country and country-specific gross/net, dependent, insurance
+  or filing-status inputs
+- **Inflation query** — country, amount, start year and target year; derived
+  adjusted amount, cumulative/average rates and health class
 
 ## Invariants
 
-- CPI lookups never extrapolate: years outside the dataset range are
-  rejected or clamped explicitly
-- Settlement transfers always sum to zero net across participants
-- Tax brackets are static versioned tables bundled with the app
+- CPI calculations compound start-year-inclusive to end-year-exclusive and
+  return no result when data is missing
+- Settlement transfers sum to zero net across participants within rounding
+  tolerance
+- Tax rules are static versioned approximations bundled with the app
+- Currency conversion returns `null` for missing or zero rates

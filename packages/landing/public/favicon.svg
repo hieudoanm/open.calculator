@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Open Math</title>
+  <rect width="64" height="64" rx="14" fill="#000000"/>
+  <path d="M17 15h30v9h-17l-9 10 9 10h17v9H17v-9l10-12-10-12z" fill="#ffffff"/>
+</svg>

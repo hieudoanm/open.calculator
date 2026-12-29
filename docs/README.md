@@ -1,8 +1,8 @@
 # Open Math — documentation
 
-Numbered product/engineering specification. Read in order; `00` is the
-overview, `01`–`03` define the product, `04`–`08` the design, `09`–`12` the
-delivery and operations.
+Numbered product/engineering specification. Read in order; `00` is the overview,
+`01`–`03` define the product, `04`–`08` the design, `09`–`12` delivery and
+operations.
 
 - [00 — Overview](00-overview.md)
 - [01 — Requirements](01-requirements.md)
@@ -17,3 +17,6 @@ delivery and operations.
 - [10 — Implementation plan](10-implementation-plan.md)
 - [11 — Deployment](11-deployment.md)
 - [12 — Operations](12-operations.md)
+
+These documents are normative. Update the relevant document when behavior,
+architecture, data contracts, testing policy, deployment or operations change.

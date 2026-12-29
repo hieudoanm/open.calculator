@@ -1,0 +1,14 @@
+node_modules/
+pnpm-lock.yaml
+coverage/
+dist/
+build/
+.turbo/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+**/src-tauri/gen/
+**/src-tauri/target/
+
+packages/landing/AGENTS.md

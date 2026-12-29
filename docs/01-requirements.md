@@ -3,29 +3,36 @@
 ## Functional
 
 - Standard arithmetic calculator with keyboard support: chained operations,
-  decimal input, sign inversion, percent, clear/clear-entry
-- Split Bill: equal split among N people plus shared-expense settlement
-  (who paid what → minimal transfer suggestions)
-- Income-tax estimation for Vietnam, the United Kingdom, the United States
-  and Germany from gross annual income
-- CPI inflation comparison: convert an amount between years for a given
-  country using the bundled annual CPI dataset
-- Currency display consistent with each country's currency
+  decimal input, sign inversion, percent, clear/clear-entry and repeated equals
+- Split Bill: equal split among N people plus shared-expense settlement (who
+  paid/owes what → practical minimal transfer suggestions)
+- Currency conversion between supported fiat currencies, with optional live
+  rates from `open.er-api.com` and an offline fallback snapshot
+- Income-tax estimation for Vietnam, the United Kingdom, the United States and
+  Germany, including country-specific deductions/contributions where modeled
+- CPI inflation comparison: convert an amount between years for a given country
+  using the bundled annual CPI-rate dataset
+- Currency display consistent with the selected currency where `Intl` supports
+  it
 
 ## Non-functional
 
-- Local-first: every calculation runs in the webview; no backend, no network
-- Deterministic: identical inputs produce identical outputs; calculation
-  logic is pure TypeScript in `src/utils/`, independent of React
-- Mobile-first: portrait-oriented Android/iOS shells via Tauri v2; the same
-  production bundle serves the desktop shell and web preview
-- Offline-capable: the CPI dataset is bundled, not fetched
+- Local-first: calculation inputs never leave the device; there is no backend or
+  required network access
+- Optional network use is limited to the documented public currency-rates
+  endpoint and must degrade to fallback rates
+- Deterministic: identical inputs produce identical outputs; calculation logic
+  is pure TypeScript in `src/utils/`, independent of React
+- Mobile-first: monochrome black/white/gray UI; color is reserved for success,
+  warning, info and error states
+- Coverage: mobile and landing test suites enforce at least 80% statement,
+  branch, function and line coverage in their configured scopes
 
 ## Non-goals
 
 - Accounts, analytics, telemetry or cloud synchronization
 - Professional tax, accounting or financial advice — estimates are indicative
-- Server-side calculation APIs
+- Server-side calculation APIs or foreign-exchange execution
 
 ## Platform
 

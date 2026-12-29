@@ -6,7 +6,7 @@ Application shells for Open Math.
 
 | Path                            | App                                                  | Status |
 | ------------------------------- | ---------------------------------------------------- | ------ |
-| [`mobile/tauri`](mobile/tauri/) | Mobile calculators for Android/iOS — Tauri 2 + React | active |
+| [`cross/tauri`](cross/tauri/) | Mobile calculators for Android/iOS — Tauri 2 + React | active |
 
 Future platforms slot in as sibling directories — `apps/cross/…` or
 `apps/desktop/<toolkit>/` — without moving calculation logic into the shells.

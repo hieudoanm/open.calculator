@@ -4,7 +4,7 @@ Open Math is a pnpm/turbo monorepo.
 
 ## Packages
 
-- `packages/apps/mobile/tauri` — React + Vite application wrapped in a thin
+- `packages/apps/cross/tauri` — React + Vite application wrapped in a thin
   Tauri v2 shell. Calculation logic lives in `src/utils/`; screens live in
   `src/components/`; inflation datasets live in `src/data/inflation/`.
 - `packages/landing` — static Next.js marketing/downloads site exported to

@@ -14,7 +14,7 @@ calculator.
 
 | Path                          | Component                                      | Stack                           |
 | ----------------------------- | ---------------------------------------------- | ------------------------------- |
-| `packages/apps/mobile/tauri/` | Mobile mathematics application                 | React 19, Vite, Tauri v2, Rust  |
+| `packages/apps/cross/tauri/` | Mobile mathematics application                 | React 19, Vite, Tauri v2, Rust  |
 | `packages/landing/`           | Marketing and downloads site                   | Next.js 16 static export, React |
 | `assets/`                     | Branding masters and generated rasters         | SVG/PNG                         |
 | `docs/`                       | Product and engineering documentation          | Markdown                        |
@@ -34,13 +34,13 @@ make verify       # full local verification gate
 ```
 
 Screenshot output lands in `packages/landing/screenshots/` and
-`packages/apps/mobile/tauri/screenshots/`.
+`packages/apps/cross/tauri/screenshots/`.
 
 Run only the mobile application:
 
 ```bash
-pnpm --filter @open.calculator/mobile-tauri dev
-pnpm --filter @open.calculator/mobile-tauri build
+pnpm --filter @open.calculator/tauri dev
+pnpm --filter @open.calculator/tauri build
 ```
 
 Run only the landing site:
@@ -53,7 +53,7 @@ pnpm --filter @open.calculator/landing build
 ## Mobile builds
 
 ```bash
-cd packages/apps/mobile/tauri
+cd packages/apps/cross/tauri
 pnpm tauri:dev
 pnpm tauri:android:init    # requires Android SDK + NDK
 pnpm tauri:android:dev

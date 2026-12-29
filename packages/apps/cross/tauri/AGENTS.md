@@ -1,4 +1,4 @@
-# AGENTS.md — @open.calculator/mobile-tauri
+# AGENTS.md — @open.calculator/tauri
 
 React 19 + Vite + TypeScript calculator application wrapped in a Tauri v2 shell
 for Android/iOS/desktop.

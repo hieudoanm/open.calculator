@@ -33,7 +33,7 @@ IntersectionObserver mocked; they do not perform network access.
 
 Package-local Playwright scripts render the production artifacts in headless
 Chromium. `pnpm screenshots` runs both capture suites; outputs are written to
-`packages/landing/screenshots/` and `packages/apps/mobile/tauri/screenshots/`.
+`packages/landing/screenshots/` and `packages/apps/cross/tauri/screenshots/`.
 Run `pnpm build` first when `out/` or `dist/` is stale. These checks are visual
 smoke tests and reference captures, not unit-test replacements.
 

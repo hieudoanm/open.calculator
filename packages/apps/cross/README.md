@@ -1,11 +1,11 @@
-# packages/apps/mobile — Open Math mobile app
+# packages/apps/cross — Open Math mobile app
 
 The mobile application is a React 19 + Vite + TypeScript single-page app wrapped
 by a Tauri v2 shell for Android/iOS/desktop.
 
 ## Layout
 
-- `tauri/` (`@open.calculator/mobile-tauri`) — the application:
+- `tauri/` (`@open.calculator/tauri`) — the application:
   - `src/components/` — calculator, split-bill, currency, tax and inflation
     screens
   - `src/utils/` — deterministic calculation and currency-rate logic
@@ -16,7 +16,7 @@ by a Tauri v2 shell for Android/iOS/desktop.
 
 ## Commands
 
-Run inside `tauri/` or use `pnpm --filter @open.calculator/mobile-tauri <script>`:
+Run inside `tauri/` or use `pnpm --filter @open.calculator/tauri <script>`:
 
 ```bash
 pnpm dev

@@ -5,7 +5,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-APP_DIR="$REPO_ROOT/packages/apps/mobile/tauri"
+APP_DIR="$REPO_ROOT/packages/apps/cross/tauri"
 APK_SOURCE="$APP_DIR/src-tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk"
 ANDROID_ASSET="open-math-android.apk"
 IOS_ASSET="open-math-ios.xcarchive.zip"

@@ -29,7 +29,7 @@ scripts/release.sh latest
   and synchronize derived files
 - **Screenshot updates** — run `pnpm build` followed by `pnpm screenshots`;
   outputs are regenerated with Playwright in `packages/landing/screenshots/` and
-  `packages/apps/mobile/tauri/screenshots/`
+  `packages/apps/cross/tauri/screenshots/`
 - **Dependency maintenance** — Renovate handles pinning; verify tests and builds
   stay green on upgrade PRs
 

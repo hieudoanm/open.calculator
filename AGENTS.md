@@ -1,24 +1,24 @@
 # AGENTS.md — open.calculator
 
 Open Math is a pnpm/turbo monorepo. The active product is
-`packages/apps/mobile/tauri`, a React 19 + Vite + TypeScript application wrapped
+`packages/apps/cross/tauri`, a React 19 + Vite + TypeScript application wrapped
 in a Tauri v2 mobile shell. `packages/landing` is the Next.js static-export
 marketing/downloads site.
 
 ## Structure
 
-- `packages/apps/mobile/tauri/` — `@open.calculator/mobile-tauri`; calculator,
+- `packages/apps/cross/tauri/` — `@open.calculator/tauri`; calculator,
   split-bill, currency, tax and CPI inflation tools. Domain logic lives in
   `src/utils/`.
-- `packages/apps/mobile/tauri/src/components/` — tool screens and the calculator
+- `packages/apps/cross/tauri/src/components/` — tool screens and the calculator
   UI.
-- `packages/apps/mobile/tauri/src/data/inflation/` — migrated
+- `packages/apps/cross/tauri/src/data/inflation/` — migrated
   CPI/country/currency datasets.
-- `packages/apps/mobile/tauri/src-tauri/` — thin Tauri v2 host. Generated `gen/`
+- `packages/apps/cross/tauri/src-tauri/` — thin Tauri v2 host. Generated `gen/`
   mobile projects and `target/` are ignored.
-- `packages/apps/mobile/tauri/scripts/tauri-mobile-orient.mjs` — post-init
+- `packages/apps/cross/tauri/scripts/tauri-mobile-orient.mjs` — post-init
   portrait-orientation patch for generated Android/iOS projects.
-- `packages/apps/mobile/tauri/e2e/` + `screenshots/` — Playwright capture script
+- `packages/apps/cross/tauri/e2e/` + `screenshots/` — Playwright capture script
   and generated mobile tool screenshots.
 - `packages/landing/` — `@open.calculator/landing`; static marketing/downloads site.
   Package-local Playwright captures live in `e2e/` and `screenshots/`.
@@ -46,8 +46,8 @@ make verify
 Package-scoped examples:
 
 ```bash
-pnpm --filter @open.calculator/mobile-tauri dev
-pnpm --filter @open.calculator/mobile-tauri build
+pnpm --filter @open.calculator/tauri dev
+pnpm --filter @open.calculator/tauri build
 pnpm --filter @open.calculator/landing dev
 pnpm --filter @open.calculator/landing build
 ```

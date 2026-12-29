@@ -30,7 +30,7 @@
     "format": "turbo run format",
     "format:check": "turbo run format:check",
     "prepare": "husky || true",
-    "screenshots": "pnpm --filter @open.calculator/landing e2e:screenshots && pnpm --filter @open.calculator/mobile-tauri e2e:screenshots"
+    "screenshots": "pnpm --filter @open.calculator/landing e2e:screenshots && pnpm --filter @open.calculator/tauri e2e:screenshots"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",

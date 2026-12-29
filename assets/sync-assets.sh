@@ -6,7 +6,7 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BRANDING_SVG="$REPO_ROOT/assets/branding/svg"
 LANDING_PUBLIC="$REPO_ROOT/packages/landing/public"
-MOBILE_PUBLIC="$REPO_ROOT/packages/apps/mobile/tauri/public"
+MOBILE_PUBLIC="$REPO_ROOT/packages/apps/cross/tauri/public"
 
 command -v rsvg-convert >/dev/null 2>&1 || {
   echo "rsvg-convert is required; install librsvg" >&2
@@ -36,9 +36,9 @@ else
 fi
 
 if [[ "${SKIP_TAURI_ICONS:-0}" != "1" ]] && command -v pnpm >/dev/null 2>&1; then
-  pnpm --dir "$REPO_ROOT/packages/apps/mobile/tauri" exec tauri icon \
+  pnpm --dir "$REPO_ROOT/packages/apps/cross/tauri" exec tauri icon \
     "$BRANDING_SVG/logo.svg" \
-    --output "$REPO_ROOT/packages/apps/mobile/tauri/src-tauri/icons" \
+    --output "$REPO_ROOT/packages/apps/cross/tauri/src-tauri/icons" \
     --ios-color '#000000'
   echo "regenerated Tauri icons"
 fi

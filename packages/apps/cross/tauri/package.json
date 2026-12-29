@@ -1,5 +1,5 @@
 {
-  "name": "@open.calculator/mobile-tauri",
+  "name": "@open.calculator/tauri",
   "private": true,
   "version": "0.1.0",
   "type": "module",

@@ -10,6 +10,12 @@ product is a Tauri mobile application with a standard calculator, bill
 splitting, currency conversion, income-tax estimators and a CPI inflation
 calculator.
 
+## Screenshots
+
+| Calculator | Split bill | Currency | Tax | Inflation |
+| --- | --- | --- | --- | --- |
+| ![Standard calculator](packages/apps/cross/tauri/screenshots/00-calculator.png) | ![Bill splitting](packages/apps/cross/tauri/screenshots/01-split-bill.png) | ![Currency conversion](packages/apps/cross/tauri/screenshots/02-currency.png) | ![Income-tax estimator](packages/apps/cross/tauri/screenshots/03-tax.png) | ![CPI inflation calculator](packages/apps/cross/tauri/screenshots/04-inflation.png) |
+
 ## Mobile builds
 
 ```bash

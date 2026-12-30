@@ -10,46 +10,6 @@ product is a Tauri mobile application with a standard calculator, bill
 splitting, currency conversion, income-tax estimators and a CPI inflation
 calculator.
 
-## Repository layout
-
-| Path                          | Component                                      | Stack                           |
-| ----------------------------- | ---------------------------------------------- | ------------------------------- |
-| `packages/apps/cross/tauri/` | Mobile mathematics application                 | React 19, Vite, Tauri v2, Rust  |
-| `packages/landing/`           | Marketing and downloads site                   | Next.js 16 static export, React |
-| `assets/`                     | Branding masters and generated rasters         | SVG/PNG                         |
-| `docs/`                       | Product and engineering documentation          | Markdown                        |
-| `.github/`                    | CI, release automation and community templates | GitHub Actions                  |
-
-## Development
-
-```bash
-pnpm install
-pnpm dev          # all workspace dev servers through turbo
-pnpm build
-pnpm lint
-pnpm typecheck
-pnpm test
-pnpm screenshots  # regenerate package screenshots with Playwright
-make verify       # full local verification gate
-```
-
-Screenshot output lands in `packages/landing/screenshots/` and
-`packages/apps/cross/tauri/screenshots/`.
-
-Run only the mobile application:
-
-```bash
-pnpm --filter @open.calculator/tauri dev
-pnpm --filter @open.calculator/tauri build
-```
-
-Run only the landing site:
-
-```bash
-pnpm --filter @open.calculator/landing dev
-pnpm --filter @open.calculator/landing build
-```
-
 ## Mobile builds
 
 ```bash
@@ -84,9 +44,7 @@ signing credentials and provisioning. See
 
 ## Contributing
 
-Please read [`CONTRIBUTING.md`](CONTRIBUTING.md). Keep the product local-first:
-no accounts, analytics, telemetry or required backend.
-
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## License
 
 [MIT](LICENSE)

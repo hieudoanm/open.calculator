@@ -1,0 +1,9 @@
+/* TEAM */
+Project: Open Math — local-first mathematics tools
+Site: https://hieudoanm.github.io/open.calculator/
+Source: https://github.com/hieudoanm/open.calculator
+
+/* SITE */
+Last update: 2026/02/24
+Language: English
+Doctype: HTML5

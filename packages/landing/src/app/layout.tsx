@@ -19,6 +19,27 @@ const NAV_LINKS = [
   { label: 'Download', href: '/#download' },
 ];
 
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: 'Open Math',
+      url: 'https://hieudoanm.github.io/open.calculator/',
+      description: DESCRIPTION,
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Open Math',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Any',
+      description: DESCRIPTION,
+      url: 'https://hieudoanm.github.io/open.calculator/',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://hieudoanm.github.io/open.calculator/'),
   title: {
@@ -60,6 +81,7 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: { card: 'summary_large_image', images: ['/og.png'] },
 };
 
 export const viewport: Viewport = {
@@ -91,6 +113,10 @@ const RootLayout: FC<{ children: ReactNode }> = ({ children }) => (
         tagline="local-first mathematics tools · MIT licensed"
         githubUrl={GITHUB}
       />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+          />
     </body>
   </html>
 );

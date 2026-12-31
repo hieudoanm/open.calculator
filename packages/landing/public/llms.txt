@@ -1,0 +1,12 @@
+# Open Math
+
+> Open Math — local-first everyday mathematics tools: calculator, split bill, currency conversion, tax estimators and CPI inflation conversion.
+
+## Pages
+
+- [Landing page](https://hieudoanm.github.io/open.calculator/)
+
+## Source
+
+- Repository: https://github.com/hieudoanm/open.calculator
+- Documentation: `docs/` in the repository when present
